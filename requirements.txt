@@ -1,0 +1,11 @@
+# Mersal — Python dependencies
+# Install with:  pip install -r requirements.txt
+
+fastapi>=0.110          # web framework: HTTP routes + WebSocket endpoint
+uvicorn[standard]>=0.29 # the server that runs FastAPI (the [standard] extra adds WebSocket support)
+qrcode>=7.4             # prints a QR code of the server address in the terminal
+
+# Only needed for tests and the benchmark script:
+pytest>=8.0
+httpx>=0.27             # used by FastAPI's TestClient
+websockets>=12.0        # WebSocket client used by bench/load_test.py
