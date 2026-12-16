@@ -1,0 +1,171 @@
+<!doctype html>
+<!--
+  index.html — the whole phone app is this one page (a "single-page app").
+  Owner: Member 4
+  Mersal (مرسال, "the messenger") — CSEN 503 project.
+  JavaScript in js/app.js shows/hides the screens: login, chat list, chat.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1A2B" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Mersal · مرسال</title>
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Icon sprite: Phosphor icons (bold) + the Mersal logo, drawn once and reused with <use href="#i-name"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 256 256" fill="currentColor"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 256 256" fill="currentColor"><path d="M240,127.89a16,16,0,0,1-8.18,14L63.9,237.9A16.15,16.15,0,0,1,56,240a16,16,0,0,1-15-21.33l27-79.95A4,4,0,0,1,71.72,136H144a8,8,0,0,0,8-8.53,8.19,8.19,0,0,0-8.26-7.47h-72a4,4,0,0,1-3.79-2.72l-27-79.94A16,16,0,0,1,63.84,18.07l168,95.89A16,16,0,0,1,240,127.89Z"/></symbol>
+      <symbol id="i-compose" viewBox="0 0 256 256" fill="currentColor"><path d="M230.14,70.54,185.46,25.85a20,20,0,0,0-28.29,0L33.86,149.17A19.85,19.85,0,0,0,28,163.31V208a20,20,0,0,0,20,20H92.69a19.86,19.86,0,0,0,14.14-5.86L230.14,98.82a20,20,0,0,0,0-28.28ZM91,204H52V165l84-84,39,39ZM192,103,153,64l18.34-18.34,39,39Z"/></symbol>
+      <symbol id="i-group" viewBox="0 0 256 256" fill="currentColor"><path d="M164.38,181.1a52,52,0,1,0-72.76,0,75.89,75.89,0,0,0-30,28.89,12,12,0,0,0,20.78,12,53,53,0,0,1,91.22,0,12,12,0,1,0,20.78-12A75.89,75.89,0,0,0,164.38,181.1ZM100,144a28,28,0,1,1,28,28A28,28,0,0,1,100,144Zm147.21,9.59a12,12,0,0,1-16.81-2.39c-8.33-11.09-19.85-19.59-29.33-21.64a12,12,0,0,1-1.82-22.91,20,20,0,1,0-24.78-28.3,12,12,0,1,1-21-11.6,44,44,0,1,1,73.28,48.35,92.18,92.18,0,0,1,22.85,21.69A12,12,0,0,1,247.21,153.59Zm-192.28-24c-9.48,2.05-21,10.55-29.33,21.65A12,12,0,0,1,6.41,136.79,92.37,92.37,0,0,1,29.26,115.1a44,44,0,1,1,73.28-48.35,12,12,0,1,1-21,11.6,20,20,0,1,0-24.78,28.3,12,12,0,0,1-1.82,22.91Z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 256 256" fill="currentColor"><path d="M40,92H70.06a36,36,0,0,0,67.88,0H216a12,12,0,0,0,0-24H137.94a36,36,0,0,0-67.88,0H40a12,12,0,0,0,0,24Zm64-24A12,12,0,1,1,92,80,12,12,0,0,1,104,68Zm112,96H201.94a36,36,0,0,0-67.88,0H40a12,12,0,0,0,0,24h94.06a36,36,0,0,0,67.88,0H216a12,12,0,0,0,0-24Zm-48,24a12,12,0,1,1,12-12A12,12,0,0,1,168,188Z"/></symbol>
+      <symbol id="i-tick1" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
+      <symbol id="i-tick2" viewBox="0 0 256 256" fill="currentColor"><path d="M152.41,88.56l-89.6,88a12,12,0,0,1-16.82,0L7.59,138.85a12,12,0,0,1,16.82-17.13l30,29.46,81.19-79.74a12,12,0,0,1,16.82,17.12Zm96.15-17a12,12,0,0,0-17-.15L150.4,151.18l-7.88-7.74a12,12,0,0,0-16.82,17.12l16.29,16a12,12,0,0,0,16.82,0l89.6-88A12,12,0,0,0,248.56,71.59Z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 256 256" fill="currentColor"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 256 256" fill="currentColor"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 256 256" fill="currentColor"><path d="M219.71,117.38a12,12,0,0,0-7.25-8.52L161.28,88.39l10.59-70.61a12,12,0,0,0-20.64-10l-112,120a12,12,0,0,0,4.31,19.33l51.18,20.47L84.13,238.22a12,12,0,0,0,20.64,10l112-120A12,12,0,0,0,219.71,117.38ZM113.6,203.55l6.27-41.77a12,12,0,0,0-7.41-12.92L68.74,131.37,142.4,52.45l-6.27,41.77a12,12,0,0,0,7.41,12.92l43.72,17.49Z"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 256 256" fill="currentColor"><path d="M124,216a12,12,0,0,1-12,12H48a12,12,0,0,1-12-12V40A12,12,0,0,1,48,28h64a12,12,0,0,1,0,24H60V204h52A12,12,0,0,1,124,216Zm108.49-96.49-40-40a12,12,0,0,0-17,17L195,116H112a12,12,0,0,0,0,24h83l-19.52,19.51a12,12,0,0,0,17,17l40-40A12,12,0,0,0,232.49,119.51Z"/></symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 256 256" fill="currentColor"><path d="M216.88,207.93a12,12,0,1,1-17.76,16.14L147.78,167.6a56.06,56.06,0,0,0-52.71,7.1,12,12,0,0,1-14.14-19.4,79.35,79.35,0,0,1,41.92-15.12L103.51,118.9a104.18,104.18,0,0,0-40.06,19.55,12,12,0,0,1-14.9-18.81A128.46,128.46,0,0,1,85.61,99.21l-17.31-19a151.14,151.14,0,0,0-36.68,22.28A12,12,0,1,1,16.39,83.91a175.52,175.52,0,0,1,35-22.38L39.12,48.07A12,12,0,1,1,56.88,31.93ZM128,188a16,16,0,1,0,16,16A16,16,0,0,0,128,188Zm64.55-49.55a12,12,0,0,0,14.9-18.81A127.27,127.27,0,0,0,170,99.05a12,12,0,0,0-7.87,22.67A103.62,103.62,0,0,1,192.55,138.45Zm47.06-54.54A176.33,176.33,0,0,0,128,44c-3.94,0-7.93.13-11.86.39a12,12,0,1,0,1.59,24c3.4-.23,6.86-.34,10.27-.34a152.24,152.24,0,0,1,96.38,34.46,12,12,0,1,0,15.23-18.55Z"/></symbol>
+      <symbol id="i-down" viewBox="0 0 256 256" fill="currentColor"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></symbol>
+      <symbol id="i-dashboard" viewBox="0 0 256 256" fill="currentColor"><path d="M224,196h-4V40a12,12,0,0,0-12-12H152a12,12,0,0,0-12,12V76H96A12,12,0,0,0,84,88v36H48a12,12,0,0,0-12,12v60H32a12,12,0,0,0,0,24H224a12,12,0,0,0,0-24ZM164,52h32V196H164Zm-56,48h32v96H108ZM60,148H84v48H60Z"/></symbol>
+      <symbol id="i-signal" viewBox="0 0 256 256" fill="currentColor"><path d="M172,72V200a12,12,0,0,1-24,0V72a12,12,0,0,1,24,0Zm28-52a12,12,0,0,0-12,12V200a12,12,0,0,0,24,0V32A12,12,0,0,0,200,20Zm-80,80a12,12,0,0,0-12,12v88a12,12,0,0,0,24,0V112A12,12,0,0,0,120,100ZM80,140a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V152A12,12,0,0,0,80,140ZM40,180a12,12,0,0,0-12,12v8a12,12,0,0,0,24,0v-8A12,12,0,0,0,40,180Z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 256 256" fill="currentColor"><path d="M120,128a16,16,0,1,1-16-16A16,16,0,0,1,120,128Zm32-16a16,16,0,1,0,16,16A16,16,0,0,0,152,112Zm84,16A108,108,0,0,1,78.77,224.15L46.34,235A20,20,0,0,1,21,209.66l10.81-32.43A108,108,0,1,1,236,128Zm-24,0A84,84,0,1,0,55.27,170.06a12,12,0,0,1,1,9.81l-9.93,29.79,29.79-9.93a12.1,12.1,0,0,1,3.8-.62,12,12,0,0,1,6,1.62A84,84,0,0,0,212,128Z"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 256 256" fill="currentColor"><path d="M244,96a12,12,0,0,1-12,12H220v12a12,12,0,0,1-24,0V108H184a12,12,0,0,1,0-24h12V72a12,12,0,0,1,24,0V84h12A12,12,0,0,1,244,96ZM144,60h4v4a12,12,0,0,0,24,0V60h4a12,12,0,0,0,0-24h-4V32a12,12,0,0,0-24,0v4h-4a12,12,0,0,0,0,24Zm75.81,90.38A12,12,0,0,1,222,162.3,100,100,0,1,1,93.7,34a12,12,0,0,1,15.89,13.6A85.12,85.12,0,0,0,108,64a84.09,84.09,0,0,0,84,84,85.22,85.22,0,0,0,16.37-1.59A12,12,0,0,1,219.81,150.38ZM190,172A108.13,108.13,0,0,1,84,66,76,76,0,1,0,190,172Z"/></symbol>
+      <symbol id="i-user-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M256,136a12,12,0,0,1-12,12h-8v8a12,12,0,0,1-24,0v-8h-8a12,12,0,0,1,0-24h8v-8a12,12,0,0,1,24,0v8h8A12,12,0,0,1,256,136Zm-54.81,56.28a12,12,0,1,1-18.38,15.44C169.12,191.42,145,172,108,172c-28.89,0-55.46,12.68-74.81,35.72a12,12,0,0,1-18.38-15.44A124.08,124.08,0,0,1,63.5,156.53a72,72,0,1,1,89,0A124,124,0,0,1,201.19,192.28ZM108,148a48,48,0,1,0-48-48A48.05,48.05,0,0,0,108,148Z"/></symbol>
+      <symbol id="i-logo" viewBox="3 8 58 48"><g transform="translate(-1 1) rotate(-12 34 32)"><path d="M27.5 27 C21 18 13 13.5 5 13.5 C8 21 16 26.5 27.5 30.5 Z" fill="var(--logo-wing, #2EC4B6)" opacity="0.9"/><path d="M27.5 31.5 C20 26 13 24 7.5 25 C10.5 31 18 33.5 27.5 34.5 Z" fill="var(--logo-wing, #2EC4B6)" opacity="0.62"/><path d="M27.5 35.5 C22 33 16.5 33 12 35 C15 39 21 40 27.5 39 Z" fill="var(--logo-wing, #2EC4B6)" opacity="0.38"/><rect x="25" y="20" width="33" height="25" rx="5.5" fill="var(--logo-note, #2EC4B6)"/><path d="M29 24.5 L41.5 34 L54 24.5" fill="none" stroke="var(--logo-flap, #E9C46A)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="app" data-view="boot">
+
+    <!-- ===================== 1. Login / register ===================== -->
+    <section class="auth" id="auth" aria-labelledby="auth-title">
+      <div class="auth-card">
+        <div class="brand">
+          <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+          <h1 id="auth-title">Mersal <span class="brand-ar" lang="ar">مرسال</span></h1>
+          <p>The messenger that never loses a message</p>
+        </div>
+
+        <div class="segmented" role="tablist" id="auth-tabs">
+          <button type="button" role="tab" class="seg" data-mode="login" aria-selected="true">Log in</button>
+          <button type="button" role="tab" class="seg" data-mode="register" aria-selected="false">Create account</button>
+          <span class="seg-thumb" aria-hidden="true"></span>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="e.g. seif" required>
+          </label>
+          <label class="field register-only">
+            <span>Display name</span>
+            <input name="display_name" autocomplete="name" placeholder="e.g. Seif Ahmed">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input name="password" type="password" autocomplete="current-password" placeholder="At least 4 characters" required>
+          </label>
+          <p class="form-error" id="auth-error" role="alert"></p>
+          <button class="btn btn-primary" type="submit" id="auth-submit">Log in</button>
+        </form>
+        <p class="auth-foot">Server <b id="server-addr"></b></p>
+      </div>
+    </section>
+
+    <!-- ===================== 2. Chat list + 3. Chat ===================== -->
+    <div class="shell" id="shell">
+      <section class="pane list-pane" id="list-pane">
+        <header class="topbar">
+          <div class="topbar-row">
+            <h2 class="title"><svg class="title-mark" aria-hidden="true"><use href="#i-logo"></use></svg>Mersal</h2>
+            <div class="topbar-actions">
+              <button class="icon-btn" id="btn-new-group" aria-label="New group"><svg class="icon"><use href="#i-group"></use></svg></button>
+              <button class="icon-btn" id="btn-settings" aria-label="Settings"><svg class="icon"><use href="#i-settings"></use></svg></button>
+            </div>
+          </div>
+          <button class="status-pill" id="status-pill" data-status="connecting" type="button">
+            <span class="dot" aria-hidden="true"></span><span class="label">Connecting…</span><svg class="icon pill-icon" aria-hidden="true"><use href="#i-signal"></use></svg>
+          </button>
+          <label class="search">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <input id="search" type="search" placeholder="Search chats" autocomplete="off">
+          </label>
+        </header>
+
+        <ul class="chat-list" id="chat-list" aria-label="Chats"></ul>
+        <div class="empty" id="empty-list" hidden>
+          <svg class="empty-mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+          <p class="empty-title">Your inbox is quiet</p>
+          <p>Tap the pencil to send your first mersal to someone on this network, or start a group.</p>
+        </div>
+
+        <button class="fab" id="btn-new-chat" aria-label="New chat"><svg class="icon"><use href="#i-compose"></use></svg></button>
+      </section>
+
+      <section class="pane chat-pane" id="chat-pane">
+        <div class="chat-placeholder" id="chat-placeholder">
+          <svg class="empty-mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+          <p class="empty-title">Mersal <span class="brand-ar" lang="ar">مرسال</span></p>
+          <p>Pick a chat on the left. Phones join at <b id="placeholder-addr"></b></p>
+        </div>
+
+        <div class="chat-view" id="chat-view" hidden>
+          <header class="topbar chat-topbar">
+            <button class="icon-btn back" id="btn-back" aria-label="Back to chats"><svg class="icon"><use href="#i-back"></use></svg></button>
+            <button class="peer" id="chat-peer" type="button">
+              <span class="avatar" id="chat-avatar"></span>
+              <span class="peer-text">
+                <span class="peer-name" id="chat-name"></span>
+                <span class="peer-sub" id="chat-sub"></span>
+              </span>
+            </button>
+            <span class="proto-chip" id="chat-proto" title="Protocol in use">WS</span>
+          </header>
+
+          <div class="banner" id="offline-banner" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-wifi-off"></use></svg>
+            <span>Reconnecting. Your messages will go out automatically.</span>
+          </div>
+
+          <div class="messages" id="messages" role="log" aria-live="polite"></div>
+
+          <button class="jump" id="btn-jump" type="button" aria-label="Scroll to newest" hidden>
+            <svg class="icon"><use href="#i-down"></use></svg><span class="jump-count" id="jump-count"></span>
+          </button>
+
+          <form class="composer" id="composer" autocomplete="off">
+            <div class="composer-field">
+              <textarea id="composer-input" rows="1" placeholder="Message" enterkeyhint="send" aria-label="Message"></textarea>
+            </div>
+            <button class="send-btn" id="send-btn" type="submit" aria-label="Send" disabled>
+              <svg class="icon"><use href="#i-send"></use></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== Bottom sheet (new chat, group, settings) ===================== -->
+    <div class="sheet-layer" id="sheet-layer" hidden>
+      <div class="scrim" data-close></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-body" id="sheet-body"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
