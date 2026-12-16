@@ -1,0 +1,15 @@
+COMMIT #13 — Member 2
+Message:  Add router tests (no loss, no duplication, sync)
+
+Files in this commit:
+  - tests/test_router.py
+
+Steps (in a terminal opened in YOUR repo folder):
+  1. git pull
+  2. Copy everything inside this folder (except COMMIT.txt) into your repo folder.
+     Keep the sub-folders: e.g. server/config.py must end up at <repo>/server/config.py.
+  3. Read every file you are adding. You must be able to explain it.
+  4. git add tests/test_router.py
+  5. git commit -m "Add router tests (no loss, no duplication, sync)"
+  6. git push
+  7. Tell the team in your group chat: "#13 pushed".
