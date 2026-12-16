@@ -1,0 +1,77 @@
+/*
+ * dashboard.css — the server dashboard page (uses the tokens from style.css).
+ * Owner: Member 1
+ */
+body.dash { position: static; overflow: auto; background: var(--bg); }
+.dash-head {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 24px;
+  background: var(--bar);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border-bottom: 1px solid var(--line);
+}
+.dash-brand { display: flex; align-items: center; gap: 12px; }
+.dash-brand img { border-radius: 9px; }
+.dash-head h1 { margin: 0; font-size: 1.2rem; letter-spacing: -0.015em; }
+.dash-head p { margin: 0; font-size: 0.82rem; color: var(--ink-2); }
+.live { display: inline-flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--ink-2); }
+.live .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--danger); }
+.live[data-ok="true"] { color: var(--accent-text); }
+.live[data-ok="true"] .dot { background: var(--accent); animation: pulse 2s ease-in-out infinite; }
+
+.dash-main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 48px; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tile {
+  background: var(--surface); border-radius: 16px; padding: 16px 18px;
+  border: 1px solid var(--line);
+  min-height: 132px;
+}
+.tile.wide { grid-column: span 2; }
+.tile h2 { margin: 0 0 6px; font-size: 0.8rem; font-weight: 650; color: var(--ink-2); }
+.unit { font-weight: 500; color: var(--ink-3); font-size: 0.75rem; }
+.hero { margin: 0; font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.hero small { font-size: 0.95rem; font-weight: 600; color: var(--ink-2); margin-left: 4px; letter-spacing: 0; }
+.tile .sub { margin: 6px 0 0; font-size: 0.82rem; color: var(--ink-2); }
+
+.spark { position: relative; height: 56px; margin-top: 8px; }
+.spark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.spark .line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.spark .area { fill: var(--accent-soft); }
+.spark .base { stroke: var(--line); stroke-width: 1; }
+.spark .cross { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+.spark .pt { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.spark-tip {
+  position: absolute; top: -30px; transform: translateX(-50%);
+  padding: 3px 8px; border-radius: 7px; white-space: nowrap;
+  font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: var(--ink); color: var(--bg); pointer-events: none;
+}
+
+.totals {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px;
+  margin: 12px 0 0; border-radius: 16px; overflow: hidden;
+  background: var(--line); border: 1px solid var(--line);
+}
+.totals > div { background: var(--surface); padding: 12px 14px; display: flex; flex-direction: column; }
+.totals span { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.totals small { font-size: 0.74rem; color: var(--ink-2); }
+
+.panel { margin-top: 18px; background: var(--surface); border-radius: 16px; border: 1px solid var(--line); padding: 14px 4px 6px; }
+.panel h2 { margin: 0 14px 8px; font-size: 0.95rem; letter-spacing: -0.01em; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+th, td { padding: 9px 14px; text-align: left; border-top: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 0.74rem; font-weight: 650; color: var(--ink-2); border-top: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.muted { color: var(--ink-3); }
+.ptag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-text); }
+.ptag.http { background: color-mix(in srgb, var(--c3) 16%, transparent); color: var(--c3); }
+
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-main, .dash-head { padding-left: 14px; padding-right: 14px; }
+}

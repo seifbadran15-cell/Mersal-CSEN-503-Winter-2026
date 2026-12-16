@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  dashboard.html — live server metrics, for monitoring and the demo.
+  Owner: Member 1
+  Open http://<laptop-ip>:3000/dashboard  (it refreshes itself every second).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mersal · Server dashboard</title>
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body class="dash">
+  <header class="dash-head">
+    <div class="dash-brand">
+      <img src="icons/logo.svg" alt="" width="34" height="34">
+      <div>
+        <h1>Server dashboard</h1>
+        <p id="dash-sub">Mersal · connecting…</p>
+      </div>
+    </div>
+    <div class="live" id="live" data-ok="false"><span class="dot"></span><span id="live-text">Waiting for server</span></div>
+  </header>
+
+  <main class="dash-main">
+    <section class="tiles" aria-label="Live numbers">
+      <article class="tile">
+        <h2>Active connections</h2>
+        <p class="hero" id="t-conn">–</p>
+        <p class="sub" id="t-conn-split">–</p>
+      </article>
+      <article class="tile">
+        <h2>Users online</h2>
+        <p class="hero" id="t-users">–</p>
+        <p class="sub" id="t-users-sub">&nbsp;</p>
+      </article>
+      <article class="tile wide">
+        <h2>Messages received <span class="unit">per second · last 60 s</span></h2>
+        <p class="hero" id="t-rate">–</p>
+        <div class="spark" id="spark-msgs" aria-label="Messages per second over the last minute"></div>
+      </article>
+      <article class="tile wide">
+        <h2>Traffic in + out <span class="unit">bytes per second · last 60 s</span></h2>
+        <p class="hero" id="t-bytes">–</p>
+        <div class="spark" id="spark-bytes" aria-label="Bytes per second over the last minute"></div>
+      </article>
+      <article class="tile">
+        <h2>Round trip</h2>
+        <p class="hero" id="t-rtt">–</p>
+        <p class="sub">average PING → PONG (WS)</p>
+      </article>
+      <article class="tile">
+        <h2>Server time per message</h2>
+        <p class="hero" id="t-proc">–</p>
+        <p class="sub">validate + save + route</p>
+      </article>
+    </section>
+
+    <section class="totals" aria-label="Totals since start">
+      <div><span id="n-msgs">0</span><small>messages</small></div>
+      <div><span id="n-out">0</span><small>deliveries</small></div>
+      <div><span id="n-receipts">0</span><small>receipts ✓✓</small></div>
+      <div><span id="n-dups">0</span><small>duplicates blocked</small></div>
+      <div><span id="n-sync">0</span><small>synced after reconnect</small></div>
+      <div><span id="n-auth">0</span><small>logins + reconnects</small></div>
+      <div><span id="n-err">0</span><small>bad frames / errors</small></div>
+    </section>
+
+    <section class="panel">
+      <h2>Live connections</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>User</th><th>Protocol</th><th>Address</th><th class="num">Connected</th><th class="num">Round trip</th><th class="num">Queued</th></tr></thead>
+          <tbody id="conn-rows"><tr><td colspan="6" class="muted">No phones connected yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Protocol comparison <span class="unit">since server start</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Protocol</th><th class="num">Open now</th><th class="num">Opened total</th><th class="num">Messages in</th><th class="num">Bytes in</th><th class="num">Bytes out</th><th class="num">Avg bytes / request or frame in</th></tr></thead>
+          <tbody id="proto-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Latency tests from phones <span class="unit">one way ≈ round trip ÷ 2</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Time</th><th>From</th><th>Protocol</th><th>Label</th><th class="num">Samples</th><th class="num">Avg</th><th class="num">p95</th><th class="num">Min</th><th class="num">Max</th><th class="num">Lost</th></tr></thead>
+          <tbody id="bench-rows"><tr><td colspan="10" class="muted">Run a latency test from a phone: Settings → Latency test.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
