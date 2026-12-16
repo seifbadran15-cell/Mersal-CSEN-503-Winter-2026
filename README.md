@@ -1,6 +1,6 @@
 # Mersal (مرسال) — Real-Time Client-Server Messaging System
 
-**CSEN 503 · Winter 2026 · Team:** Member 1 · Member 2 · Member 3 · Member 4 &nbsp;|&nbsp; **Repo:** `<github link>`
+**CSEN 503 · Winter 2026 · Team:** Youssef · Seif · Gasser · Youssouf &nbsp;|&nbsp; **Repo:** https://github.com/seifbadran15-cell/Mersal-CSEN-503-Winter-2026
 
 > This README is our design document (printed to PDF, 3 pages). Setup: [docs/SETUP.md](docs/SETUP.md) · Protocol spec: [docs/PROTOCOL.md](docs/PROTOCOL.md) · Visual design: [docs/DESIGN.md](docs/DESIGN.md)
 
@@ -83,15 +83,17 @@ len: 10
 - Tables: `users`, `sessions`, `chat_groups`, `group_members`, `messages`, `receipts`.
 - Passwords stored as **scrypt(password, random salt)**, never in plain text; login returns a random token.
 - Logging in on a new device syncs the **full history** (`last-seq 0`).
+- *Known limits:* traffic is plain HTTP/WebSocket, so passwords and tokens are not encrypted in transit; tokens do not expire until logout; each phone keeps the newest 400 messages per chat locally (the server keeps all).
 
 **Feature 2 — group chat**
 - A group message is **saved once** (`to_group_id`) and pushed to every online member; offline members get it via normal sync.
 - Creating a group posts a `system` message, so members learn about the group without a new frame type.
 - ✓✓ in a group = delivered to **all** other members (`delivered` / `total`).
+- *Known limits:* members cannot leave or be removed; a member added later whose phone is already synced does not fetch the group's older messages.
 
 ## 7. Performance evaluation
 
-*Measured on our hotspot with `<laptop model>`; phone tests use Settings → Latency test (one-way ≈ round trip ÷ 2, measured on one clock).*
+*Measured on our hotspot with `<laptop model>`; phone tests use Settings → Latency test (one-way ≈ round trip ÷ 2, measured on one clock). Load tests run against a separate database (`MERSAL_DB=bench.db`) so their test users never appear in the app.*
 
 **Metric 1 — protocol comparison** (`python bench/load_test.py protocols` + phone latency test)
 
@@ -107,7 +109,7 @@ len: 10
 | Near the hotspot (~1 m) | | | |
 | Far (another room) | | | |
 
-**Metric 3 — group fan-out and scalability (extra-feature comparison)** (`python bench/load_test.py groups` / `connections`)
+**Metric 3 — group fan-out and scalability (comparison for our additional functionality: group chat vs one-to-one)** (`python bench/load_test.py groups` / `connections`)
 
 | Group size | Time until all members received (ms) |
 |---|---|
@@ -120,9 +122,9 @@ len: 10
 
 | Member | Owns |
 |---|---|
-| Member 1 | `server/protocols/chat1_codec.py`, `ws_adapter.py`, `server/core/sessions.py`, `server/app.py`, metrics + dashboard, `public/js/chat1.js` |
-| Member 2 | `server/core/router.py`, `server/protocols/http_sse_adapter.py`, `public/js/transport/*` |
-| Member 3 | `server/db/*`, `server/features/*` (accounts, groups), `public/js/store.js`, `api.js`, `bench/` |
-| Member 4 | Phone UI: `public/index.html`, `css/style.css`, `js/app.js`, `js/ui.js` |
+| Youssef (YoussefOMansour) | `server/protocols/chat1_codec.py`, `ws_adapter.py`, `server/core/sessions.py`, `server/app.py`, metrics + dashboard, `public/js/chat1.js` |
+| Seif (seifbadran15-cell) | `server/core/router.py`, `server/protocols/http_sse_adapter.py`, `public/js/transport/*` |
+| Gasser (Gasser Sayed) | `server/db/*`, `server/features/*` (accounts, groups), `public/js/store.js`, `api.js`, `bench/` |
+| Youssouf (youssoufamr) | Phone UI: `public/index.html`, `css/style.css`, `js/app.js`, `js/ui.js` |
 
 Run: `pip install -r requirements.txt` → `python -m server` → open the printed address. Tests: `python -m pytest` (36 tests).
