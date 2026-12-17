@@ -104,12 +104,14 @@ len: 10
 
 CHAT/1 delivered about 6× faster and used about 4× fewer bytes per message: it reuses one open connection, while every HTTP message opens a request and repeats all its headers.
 
-**Metric 2 — network conditions** (phone latency test, 50 messages)
+**Metric 2 — network conditions** (phone latency test over Wi-Fi, HTTP + SSE, 50 messages each)
 
 | Position | Avg one-way (ms) | p95 (ms) | Lost |
 |---|---|---|---|
-| Near the hotspot (~1 m) | | | |
-| Far (another room) | | | |
+| Near the router (~1 m) | 23.1 | 35.5 | 0 |
+| Another room | 73.4 | 387.5 | 0 |
+
+In another room the average rose about 3× and the p95 about 11×: the weaker signal causes Wi-Fi retransmissions, so a few messages arrive much later. No message was lost in either position, thanks to TCP and our ACK + retry.
 
 **Metric 3 — group fan-out and scalability (comparison for our additional functionality: group chat vs one-to-one)** (`python bench/load_test.py groups --sizes 2 5 20 50 --repeats 20`)
 
