@@ -122,8 +122,6 @@ CHAT/1 delivered about 6× faster and used about 4× fewer bytes per message: it
 
 Reaching 49 receivers took only about 2.3× as long as reaching one, because a group message is saved once and the server only adds it to each member's outgoing queue.
 
-Reaching 49 receivers took only about 2.3× as long as reaching one, because a group message is saved once and the server only adds it to each member's outgoing queue.
-
 ## 8. Project structure and team
 
 | Member | Owns |
