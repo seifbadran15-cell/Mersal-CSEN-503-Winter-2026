@@ -95,12 +95,14 @@ len: 10
 
 *Measured on our hotspot with `<laptop model>`; phone tests use Settings → Latency test (one-way ≈ round trip ÷ 2, measured on one clock). Load tests run against a separate database (`MERSAL_DB=bench.db`) so their test users never appear in the app.*
 
-**Metric 1 — protocol comparison** (`python bench/load_test.py protocols` + phone latency test)
+**Metric 1 — protocol comparison** (`python bench/load_test.py protocols --count 200`, run on the laptop)
 
 | Protocol | Avg one-way (ms) | p95 (ms) | Bytes per request in |
 |---|---|---|---|
-| CHAT/1 over WebSocket | | | |
-| HTTP + SSE | | | |
+| CHAT/1 over WebSocket | 2.63 | 5.08 | 86.4 |
+| HTTP + SSE | 15.8 | 28.36 | 336.2 |
+
+CHAT/1 delivered about 6× faster and used about 4× fewer bytes per message: it reuses one open connection, while every HTTP message opens a request and repeats all its headers.
 
 **Metric 2 — network conditions** (phone latency test, 50 messages)
 
@@ -109,14 +111,18 @@ len: 10
 | Near the hotspot (~1 m) | | | |
 | Far (another room) | | | |
 
-**Metric 3 — group fan-out and scalability (comparison for our additional functionality: group chat vs one-to-one)** (`python bench/load_test.py groups` / `connections`)
+**Metric 3 — group fan-out and scalability (comparison for our additional functionality: group chat vs one-to-one)** (`python bench/load_test.py groups --sizes 2 5 20 50 --repeats 20`)
 
-| Group size | Time until all members received (ms) |
-|---|---|
-| 2 (one-to-one) | |
-| 5 | |
-| 20 | |
-| 50 | |
+| Group size | Time until all members received (ms) | p95 (ms) |
+|---|---|---|
+| 2 (one-to-one) | 4.09 | 5.64 |
+| 5 | 4.41 | 6.19 |
+| 20 | 5.52 | 6.88 |
+| 50 | 9.21 | 11.31 |
+
+Reaching 49 receivers took only about 2.3× as long as reaching one, because a group message is saved once and the server only adds it to each member's outgoing queue.
+
+Reaching 49 receivers took only about 2.3× as long as reaching one, because a group message is saved once and the server only adds it to each member's outgoing queue.
 
 ## 8. Project structure and team
 
